@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 13px/1.4 system-ui, sans-serif; color: #1d2329; background: #f4f5f7; height: 100vh; display: flex; flex-direction: column; }
+header { display: flex; gap: 14px; align-items: center; padding: 8px 12px; background: #fff; border-bottom: 1px solid #d8dce1; flex-wrap: wrap; }
+header input[type=number] { width: 64px; }
+.toggles { display: flex; gap: 8px; margin-left: 8px; }
+#status { margin-left: auto; color: #5b6570; }
+main { flex: 1; display: flex; min-height: 0; }
+canvas { flex: 1; background: #fff; cursor: grab; }
+aside { width: 300px; overflow: auto; border-left: 1px solid #d8dce1; background: #fff; padding: 0 12px; }
+aside h2 { font-size: 14px; }
+.hint { color: #5b6570; }
+#markups li { margin: 4px 0; cursor: pointer; }
+#markups li.miss { color: #b3261e; }
+#markups li.orphan::after { content: " (orphan)"; color: #8a5a00; }

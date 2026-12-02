@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siteboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <strong>Siteboard</strong>
+    <label>Scale <select id="scale"></select></label>
+    <label>Sheet <input id="sheet" type="number" min="0" value="0"></label>
+    <label>Revision pair <input id="rev" type="number" min="0" value="0"></label>
+    <label>Engine <select id="engine"><option>baseline</option><option>siteboard</option></select></label>
+    <button id="load">Load</button>
+    <span class="toggles">
+      <label><input id="showOld" type="checkbox" checked> old</label>
+      <label><input id="showNew" type="checkbox" checked> new</label>
+      <label><input id="showTruth" type="checkbox"> truth</label>
+    </span>
+    <span id="status"></span>
+  </header>
+  <main>
+    <canvas id="view"></canvas>
+    <aside id="side">
+      <h2>Markups</h2>
+      <p class="hint">Red: where the engine put the markup. Green ring: ground truth. Grey: old revision. Blue: new revision.</p>
+      <ol id="markups"></ol>
+    </aside>
+  </main>
+  <script type="module" src="/dist/web/src/main.js"></script>
+</body>
+</html>

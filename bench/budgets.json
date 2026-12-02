@@ -1,0 +1,21 @@
+{
+  "machine": "4 cores, 16 GB RAM, no GPU, Node 22",
+  "rules": [
+    "A budget is met only when measured on the machine above. Runs on other machines are reported as indicative.",
+    "Budgets B03-B05 count only if the same run also passes the accuracy bar (docs/SPEC.md section 5.1).",
+    "Full-set budgets use the full scale with the default seed. Smaller runs are NOT ELIGIBLE."
+  ],
+  "budgets": [
+    { "id": "B01", "name": "parse one 100,000-element sheet (median of 9)", "unit": "ms", "max": 25, "task": "SB-104" },
+    { "id": "B02", "name": "write one 100,000-element sheet (median of 9)", "unit": "ms", "max": 20, "task": "SB-105" },
+    { "id": "B03", "name": "re-anchor one revision pair of the 100,000-element sheet, parse included (p95 over its 19 pairs)", "unit": "ms", "max": 1200, "task": "SB-1005" },
+    { "id": "B04", "name": "one new revision of every sheet: 20,000 pairs, engine wall time on 4 workers", "unit": "s", "max": 900, "task": "SB-1006" },
+    { "id": "B05", "name": "full accuracy run: 380,000 pairs, 2,280,000 markups, generation included, wall time", "unit": "s", "max": 10800, "task": "SB-1007" },
+    { "id": "B06", "name": "generator throughput, elements written per second (step + serialize + write)", "unit": "elements/s", "min": 6000000, "task": "SB-1204" },
+    { "id": "B07", "name": "peak resident memory of any worker during B05", "unit": "MB", "max": 1024, "task": "SB-1008" },
+    { "id": "B08", "name": "viewer first paint of the 100,000-element sheet", "unit": "ms", "max": 400, "task": "SB-1310" },
+    { "id": "B09", "name": "viewer pan frame time at 100,000 elements (p95)", "unit": "ms", "max": 16.7, "task": "SB-1311" },
+    { "id": "B10", "name": "compare view: old + new + 5,000 markups, frame time (p95)", "unit": "ms", "max": 33, "task": "SB-1312" },
+    { "id": "B11", "name": "HTTP re-anchor request for the 100,000-element pair, end to end", "unit": "ms", "max": 1500, "task": "SB-1405" }
+  ]
+}

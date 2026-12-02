@@ -1,0 +1,23 @@
+{
+  "name": "siteboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Drawing-revision engine that keeps markups attached across revisions of large sheet sets",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "gen": "node dist/src/cli/gen.js",
+    "accuracy": "node dist/src/cli/accuracy.js",
+    "bench": "node dist/src/cli/bench.js",
+    "serve": "node dist/src/cli/serve.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^22.0.0"
+  }
+}
